@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RenoFlow | Project studio</title>
+    <link rel="stylesheet" href="studio.css">
+    <script defer src="studio.js?v=2"></script>
+</head>
+<body>
+
+<header>
+    <strong>Reno<span>Flow</span></strong>
+    <span id="status" role="status">Checking server…</span>
+</header>
+
+<main>
+    <section>
+        <h1>Plan your renovation</h1>
+        <p>Compare a sample kitchen or preview your own room.</p>
+
+        <div id="room">
+            <div class="half before"></div>
+            <div class="half after"></div>
+
+            <span class="tag left">Before</span>
+            <span class="tag right">After</span>
+
+            <div id="divider"><b>‹ &nbsp; ›</b></div>
+
+            <input id="compare" type="range"
+                   aria-label="Compare kitchen before and after"
+                   min="0" max="100" value="50">
+
+            <img id="photo" hidden alt="Your selected room">
+        </div>
+
+        <div class="tools">
+            <button type="button" id="choose">Choose room photo</button>
+            <button type="button" id="reset" hidden>Back to sample</button>
+            <input hidden id="picker" type="file"
+                   accept="image/jpeg,image/png,image/webp">
+        </div>
+
+        <small id="note" role="status">
+            AI-generated example. Drag the divider to compare finishes.
+        </small>
+    </section>
+
+    <section class="panel">
+        <h2>RenoFlow AI</h2>
+        <p class="intro">Your personal renovation planning assistant.</p>
+
+        <div id="log" role="log" aria-label="Chat messages">
+            <div class="bubble welcome-message">Welcome! Let's bring your renovation ideas to life.<br><br>Which room would you like to transform?</div>
+        </div>
+
+        <form id="chatForm">
+            <label for="message">Your message</label>
+            <textarea id="message" rows="2" maxlength="2000"
+                      placeholder="I’d like white cabinets and a wood floor…"
+                      required></textarea>
+
+            <div class="actions">
+                <small>Enter to send · Shift + Enter for a new line</small>
+                <button id="send" type="submit">Send ↗</button>
+            </div>
+        </form>
+
+        <button id="review" type="button" hidden>Review inquiry</button>
+        <div id="receipt" role="status"></div>
+        <div id="error" role="alert"></div>
+    </section>
+</main>
+
+<dialog id="reviewDialog" aria-labelledby="reviewTitle">
+    <form id="details">
+        <div class="actions">
+            <h2 id="reviewTitle">Review your inquiry</h2>
+            <button type="button" id="closeReview"
+                    aria-label="Close review">×</button>
+        </div>
+
+        <p id="guide"></p>
+
+        <div class="fields">
+            <label>Name *
+                <input name="name" required maxlength="150">
+            </label>
+
+            <label>Project *
+                <input name="project" required maxlength="500">
+            </label>
+
+            <label>Budget and currency
+                <input name="budget" maxlength="500">
+            </label>
+
+            <label>Location
+                <input name="location" maxlength="500">
+            </label>
+
+            <label>Timeline
+                <input name="timeline" maxlength="500">
+            </label>
+
+            <label>Materials
+                <input name="materials" maxlength="500">
+            </label>
+
+            <label>Email
+                <input name="email" type="email" maxlength="254">
+            </label>
+
+            <label>Phone
+                <input name="phone" type="tel" maxlength="50">
+            </label>
+        </div>
+
+        <section class="tasks" aria-labelledby="taskTitle">
+            <div class="actions">
+                <h3 id="taskTitle">Renovation tasks</h3>
+                <span id="taskCount" role="status">0 tasks</span>
+            </div>
+
+            <small>Edit a task directly or remove it using the bin.</small>
+
+            <ol id="taskList"></ol>
+
+            <p id="emptyTasks">No tasks yet. Add one below if you like.</p>
+
+            <div class="addRow">
+                <input id="newTask" maxlength="200"
+                       aria-label="New renovation task"
+                       placeholder="Add another renovation task…">
+                <button id="addTask" type="button">+ Add</button>
+            </div>
+
+            <div id="taskError" role="alert"></div>
+        </section>
+
+        <small>
+            Include an email or phone number. Your details and tasks
+            will be saved locally. Nothing is sent to a contractor.
+        </small>
+
+        <div id="issue" role="alert"></div>
+
+        <div class="actions">
+            <button type="button" id="cancel">Back to chat</button>
+            <button id="confirm" type="submit">Confirm and save</button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>
