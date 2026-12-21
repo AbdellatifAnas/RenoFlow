@@ -6,7 +6,16 @@ A homeowner can describe a kitchen in everyday language, change the scope, leave
 
 > **Local prototype · fictional data only.** The current dashboard uses one configured company and has no contractor sign-in. Keep it on loopback. Do not expose it through a public URL or tunnel.
 
-![RenoFlow homeowner studio with a sample kitchen and chat](docs/studio.webp)
+![Sample kitchen before renovation on the left and after renovation on the right](src/main/resources/static/kitchen.png)
+
+*The studio’s built-in comparison, shown in full. Drag the divider in the app to compare the original oak cabinets with the white finish.*
+
+**Example conversation**
+
+> **Homeowner** — “I’d like white cabinets and a wood floor.”  
+> **Homeowner** — “Actually, keep the cabinets. Just replace the floor.”
+
+The homeowner can check that only the flooring remains on the task list before confirming the inquiry.
 
 ## A quick tour
 
